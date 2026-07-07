@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  /* Offset anchored sections so the fixed navbar doesn't cover headings. */
+  scroll-padding-top: 5rem;
+}
+
+body {
+  @apply bg-slate-950 text-slate-200 antialiased;
+}
