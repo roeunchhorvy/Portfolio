@@ -1,6 +1,6 @@
 # Chhorvy — Personal Portfolio
 
-A modern, responsive single-page portfolio for a web developer, built with **React + Vite + Tailwind CSS**. Smooth-scroll navigation, fixed navbar, mobile menu, and subtle hover animations. Ready to deploy on **Vercel**.
+A modern, responsive single-page portfolio for a web developer, built with **React + Vite + Tailwind CSS**. Smooth-scroll navigation, fixed navbar, mobile menu, and subtle hover animations. Ready to deploy on **Netlify**.
 
 ## Sections
 - **Hero** — name, tagline, and GitHub / LinkedIn / Email buttons on a gradient background
@@ -31,12 +31,23 @@ npm run build      # outputs to /dist
 npm run preview    # preview the production build
 ```
 
-## 🚀 Deploy to Vercel
-1. Push this folder to a GitHub repository.
-2. Go to [vercel.com](https://vercel.com) → **New Project** → import the repo.
-3. Vercel auto-detects Vite. Defaults are correct:
-   - **Build Command:** `npm run build`
-   - **Output Directory:** `dist`
-4. Click **Deploy**. Done. 🎉
+## 🚀 Deploy to Netlify
 
-_(Or run `npx vercel` from this folder if you have the Vercel CLI.)_
+Build settings are already defined in [`netlify.toml`](netlify.toml), so Netlify picks them up automatically.
+
+**Option A — connect a Git repo (recommended)**
+1. Push this folder to a GitHub repository.
+2. Go to [app.netlify.com](https://app.netlify.com) → **Add new site → Import an existing project**.
+3. Pick your repo. Netlify reads `netlify.toml`, so the fields are pre-filled:
+   - **Build command:** `npm run build`
+   - **Publish directory:** `dist`
+4. Click **Deploy**. Every future `git push` auto-deploys. 🎉
+
+**Option B — Netlify CLI (no Git needed)**
+```bash
+npm install -g netlify-cli
+netlify deploy --build --prod
+```
+
+**Option C — drag & drop**
+Run `npm run build`, then drag the generated `dist/` folder onto [app.netlify.com/drop](https://app.netlify.com/drop).

@@ -1,0 +1,12 @@
+# Netlify build configuration for this Vite + React site.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Single-page app fallback: serve index.html for any unknown path so deep
+# links and refreshes don't 404. (Harmless for this anchor-based one-pager,
+# and future-proofs it if you ever add client-side routing.)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
